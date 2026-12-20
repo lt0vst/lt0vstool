@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="lt0vstool.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:lt0vstool"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="lt0vstool"
+    mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid" Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="AppTitleBar" Grid.Row="0" Background="Transparent">
+            <TextBlock
+                x:Name="TitleBarText"
+                Text="lt0vstool"
+                FontSize="12"
+                VerticalAlignment="Center"
+                Margin="12,0,0,0" />
+        </Border>
+
+        <Grid x:Name="ThemeHost" Grid.Row="1">
+            <NavigationView
+                x:Name="NavView"
+                Background="Transparent"
+                IsBackButtonVisible="Visible"
+                IsBackEnabled="False"
+                IsSettingsVisible="False"
+                IsPaneToggleButtonVisible="False"
+                IsPaneOpen="False"
+                CompactModeThresholdWidth="0"
+                ExpandedModeThresholdWidth="2000"
+                PaneDisplayMode="LeftCompact"
+                SelectionChanged="NavView_SelectionChanged"
+                BackRequested="NavView_BackRequested">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem x:Name="HomeNavItem" Content="首页" IsSelected="True" Tag="home">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE80F;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="ToolsNavItem" Content="工具" Tag="tools">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE90F;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItemSeparator />
+                    <NavigationViewItem x:Name="CategoryAnchor" Tag="__cat_anchor" Visibility="Collapsed" />
+                </NavigationView.MenuItems>
+                <NavigationView.FooterMenuItems>
+                    <NavigationViewItem x:Name="SettingsNavItem" Content="设置" Tag="settings">
+                        <NavigationViewItem.Icon>
+                            <FontIcon Glyph="&#xE713;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Name="AboutNavItem" Content="关于" Tag="about">
+                        <NavigationViewItem.Icon>
+                            <SymbolIcon Symbol="Help" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                </NavigationView.FooterMenuItems>
+                <Frame x:Name="NavFrame" Background="Transparent" />
+            </NavigationView>
+        </Grid>
+    </Grid>
+</Window>

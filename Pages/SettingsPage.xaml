@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="lt0vstool.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:lt0vstool.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Background="{x:Null}"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="28,20,28,24" Spacing="12">
+            <TextBlock x:Name="PageTitle" Text="设置" FontSize="20" FontWeight="SemiBold" />
+            <Rectangle Height="1" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+            <StackPanel Margin="0,8,0,0">
+                <Border Style="{StaticResource AppCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Name="LanguageTitleText" Text="语言" FontSize="14" />
+                            <TextBlock
+                                x:Name="LanguageDescText"
+                                Text="更改 lt0vstool 的显示语言，更改后自动重启"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="LanguageComboBox"
+                            Grid.Column="1"
+                            Width="140"
+                            VerticalAlignment="Center"
+                            SelectionChanged="LanguageComboBox_SelectionChanged">
+                            <ComboBoxItem x:Name="LangFollowItem" Content="跟随系统" />
+                            <ComboBoxItem x:Name="LangChineseItem" Content="简体中文" />
+                            <ComboBoxItem x:Name="LangEnglishItem" Content="English" />
+                        </ComboBox>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource AppCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Name="ThemeTitleText" Text="主题" FontSize="14" />
+                            <TextBlock
+                                x:Name="ThemeDescText"
+                                Text="设置程序的主题风格"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="ThemeComboBox"
+                            Grid.Column="1"
+                            Width="140"
+                            VerticalAlignment="Center"
+                            SelectionChanged="ThemeComboBox_SelectionChanged">
+                            <ComboBoxItem x:Name="ThemeFollowItem" Content="跟随系统" />
+                            <ComboBoxItem x:Name="ThemeLightItem" Content="浅色" />
+                            <ComboBoxItem x:Name="ThemeDarkItem" Content="深色" />
+                        </ComboBox>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource AppCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock x:Name="MicaTitleText" Text="使用 Mica 窗口材质" FontSize="14" />
+                                <FontIcon
+                                    x:Name="MicaWarningIcon"
+                                    Glyph="&#xE7BA;"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                    Visibility="Collapsed" />
+                            </StackPanel>
+                            <TextBlock
+                                x:Name="MicaDescription"
+                                Text="使用 Windows 11 Mica 窗口透明材质"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                x:Name="MicaStateText"
+                                MinWidth="16"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <ToggleSwitch
+                                x:Name="MicaSwitch"
+                                MinWidth="0"
+                                Margin="0,0,-12,0"
+                                OnContent=""
+                                OffContent=""
+                                Toggled="MicaSwitch_Toggled" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource AppCardStyle}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock x:Name="UpdateTitleText" Text="自动查找更新" FontSize="14" />
+                            <TextBlock
+                                x:Name="UpdateDescText"
+                                Text="每次打开时自动连接 GitHub 查找新版本"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                x:Name="AutoUpdateStateText"
+                                MinWidth="16"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <ToggleSwitch
+                                x:Name="AutoUpdateSwitch"
+                                MinWidth="0"
+                                Margin="0,0,-12,0"
+                                OnContent=""
+                                OffContent=""
+                                Toggled="AutoUpdateSwitch_Toggled" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

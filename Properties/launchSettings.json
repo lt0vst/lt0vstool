@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "lt0vstool (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "lt0vstool (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
