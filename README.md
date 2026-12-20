@@ -2,6 +2,8 @@
 
 A versatile Windows toolbox for Windows10 and above
 
+Partially written with the help of AI/部分使用了AI帮忙编写
+
 [![Release](https://img.shields.io/github/v/release/lt0vst/lt0vstool)](https://github.com/lt0vst/lt0vstool/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2B-blue)]()
 [![License](https://img.shields.io/github/license/lt0vst/lt0vstool)](LICENSE)
